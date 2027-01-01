@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미즈랩 공식 홈페이지 | (주)전남산업콘텐츠연구원 공식 홈페이지</title>
+  <meta name="description" content="미즈랩 공식 홈페이지. (주)전남산업콘텐츠연구원 공식 홈페이지. 연구에서 산업으로 지역에서 세계로" />
+  <meta property="og:title" content="미즈랩 공식 홈페이지 | (주)전남산업콘텐츠연구원" />
+  <meta property="og:description" content="미즈랩 공식 홈페이지. (주)전남산업콘텐츠연구원 공식 홈페이지." />
+  <meta property="og:type" content="website" />
+  <meta name="author" content="(주)전남산업콘텐츠연구원" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            serif: ['Noto Serif KR', 'serif'],
+            modern: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              50: '#f6f6f4',
+              100: '#e8e8e4',
+              700: '#2a2a2a',
+              800: '#1a1a1a',
+              900: '#111111',
+            },
+            lab: {
+              yellow: '#fee202',
+              deep: '#111111',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #heroSlider { width: min(100%, 720px); margin-left: auto; margin-right: auto; }
+    .hero-slide { aspect-ratio: 3 / 4; }
+    .hero-slide img,
+    .hero-slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body class="bg-ink-50 text-ink-900 font-sans antialiased">
+
+  <main id="top">
+    <section class="bg-lab-yellow text-lab-deep">
+      <div id="heroSlider" class="relative overflow-hidden bg-lab-deep">
+        <div id="heroTrack" class="flex transition-transform duration-500 ease-out">
+          <div class="hero-slide relative w-full shrink-0" data-type="video">
+            <video src="./slide/1vid.mp4" poster="./slide/1vid-first.jpg" muted playsinline preload="auto"></video>
+          </div>
+          <div class="hero-slide relative w-full shrink-0" data-type="video">
+            <video data-src="./slide/2vid.mp4" muted playsinline preload="none"></video>
+          </div>
+          <div class="hero-slide relative w-full shrink-0" data-type="video">
+            <video data-src="./slide/3vid.mp4" muted playsinline preload="none"></video>
+          </div>
+          <div class="hero-slide relative w-full shrink-0" data-type="video">
+            <video data-src="./slide/4vid.mp4" muted playsinline preload="none"></video>
+          </div>
+          <div class="hero-slide relative w-full shrink-0" data-type="video">
+            <video data-src="./slide/5vid.mp4" muted playsinline preload="none"></video>
+          </div>
+          <div class="hero-slide relative w-full shrink-0" data-type="image">
+            <img
+              src="./slide/slide-yuran-graduation.jpg"
+              alt="유란 | 대표이사 | 아동가족학 박사"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+        <button id="heroPrev" type="button" class="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/45 px-3 py-2 text-[13px] font-semibold text-white" aria-label="이전 슬라이드">‹</button>
+        <button id="heroNext" type="button" class="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/45 px-3 py-2 text-[13px] font-semibold text-white" aria-label="다음 슬라이드">›</button>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-5 pb-4 pt-20 text-white">
+          <h1 class="font-modern text-[28px] leading-tight sm:text-4xl">연구에서 산업으로<br />지역에서 세계로</h1>
+          <div class="mt-3 max-w-3xl space-y-1.5 text-[13px] leading-5 text-white/90 sm:text-[14px] sm:leading-6">
+            <p>(주)전남산업콘텐츠연구원은 학술연구를 기반으로 산업 연구개발, 제품 개발, 문화예술 콘텐츠 및 글로벌 마케팅을 아우르는 융합형 기업입니다.</p>
+            <p>학문적 전문성과 글로벌 실무 경험을 바탕으로 지역의 자원을 새로운 산업 가치로 발전시키고, 세계 시장으로의 확장을 추구합니다.</p>
+          </div>
+          <div id="heroDots" class="pointer-events-auto mt-3 flex justify-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-5xl px-5 py-7">
+        <div class="flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <img src="./mizulab-wordmark-black.png" alt="MIZULAB" class="h-8 w-auto sm:h-9" />
+          <p class="mt-3 text-[13px] font-semibold">(주)전남산업콘텐츠연구원</p>
+        </div>
+
+        <div class="shrink-0 text-right">
+          <button
+            id="emailSendBtn"
+            type="button"
+            class="inline-flex items-center justify-center rounded-full bg-lab-deep px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-ink-800 active:scale-[0.98]"
+          >
+            이메일 보내기
+          </button>
+
+          <div id="emailReveal" class="hidden items-center justify-end gap-2">
+            <a
+              id="emailAddress"
+              href="#"
+              class="min-w-0 truncate text-[13px] font-semibold text-lab-deep underline-offset-2 hover:underline"
+            >
+              shimizu8842@gmail.com
+            </a>
+            <button
+              id="emailCopyBtn"
+              type="button"
+              class="shrink-0 rounded-full border border-lab-deep px-2.5 py-1 text-[12px] font-semibold text-lab-deep transition hover:bg-black/5 active:scale-[0.98]"
+            >
+              복사
+            </button>
+          </div>
+        </div>
+        </div>
+        <p class="mt-3 text-[12px] font-medium leading-5">미즈랩 공식 홈페이지 · (주)전남산업콘텐츠연구원 공식 홈페이지</p>
+      </div>
+    </section>
+
+    <section id="ceo" class="bg-white">
+      <div class="mx-auto max-w-5xl px-5 py-10">
+        <h2 class="font-modern text-[28px] font-light tracking-tight sm:text-3xl">유란 | 대표이사 | 아동가족학 박사</h2>
+        <p class="mt-2 text-[15px] font-semibold text-ink-900">융합연구자 · 콘텐츠 기획자</p>
+        <p class="mt-3 text-[15px] leading-6 text-slate-600">학술연구와 글로벌 콘텐츠 산업의 실무 경험을 결합하여 지역산업의 새로운 가능성을 발굴하고 사업화하는 데 주력하고 있습니다.</p>
+
+        <h3 class="mt-8 text-lg font-bold">학력</h3>
+        <ol class="mt-4 divide-y divide-ink-100 overflow-hidden rounded-2xl border border-ink-100">
+          <li class="flex items-start justify-between gap-4 bg-ink-50/60 px-5 py-4">
+            <p class="text-[14px] font-semibold">국립전통예술고등학교 무용학 졸업</p>
+            <span class="shrink-0 text-[13px] font-bold text-ink-900">2004</span>
+          </li>
+          <li class="flex items-start justify-between gap-4 px-5 py-4">
+            <p class="text-[14px] font-semibold">독일 Folkwang Universität der Künste 현대무용 과정 졸업</p>
+            <span class="shrink-0 text-[13px] font-bold text-ink-900">2010</span>
+          </li>
+          <li class="flex items-start justify-between gap-4 bg-ink-50/60 px-5 py-4">
+            <p class="text-[14px] font-semibold">동덕여자대학교 아동학·무용학 복수전공 학사</p>
+            <span class="shrink-0 text-[13px] font-bold text-ink-900">2021</span>
+          </li>
+          <li class="flex items-start justify-between gap-4 px-5 py-4">
+            <p class="text-[14px] font-semibold">경희대학교 교육대학원 유아교육학 석사</p>
+            <span class="shrink-0 text-[13px] font-bold text-ink-900">2023</span>
+          </li>
+          <li class="flex items-start justify-between gap-4 bg-ink-50/60 px-5 py-4">
+            <p class="text-[14px] font-semibold">경희대학교 일반대학원 아동가족학 박사</p>
+            <span class="shrink-0 text-[13px] font-bold text-ink-900">2026</span>
+          </li>
+        </ol>
+
+        <h3 class="mt-8 text-lg font-bold">수상 경력</h3>
+        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+          <article class="rounded-2xl border border-ink-100 p-5">
+            <p class="text-[12px] font-semibold text-ink-700">2023 · 경희대학교</p>
+            <h4 class="mt-2 text-[15px] font-bold">연구주제 발표 최우수상</h4>
+          </article>
+          <article class="rounded-2xl border border-ink-100 p-5">
+            <p class="text-[12px] font-semibold text-ink-700">2023 · 경희대학교</p>
+            <h4 class="mt-2 text-[15px] font-bold">학위논문 우수논문상</h4>
+          </article>
+          <article class="rounded-2xl border border-ink-100 p-5">
+            <p class="text-[12px] font-semibold text-ink-700">2025 · 한국어린이문학교육학회</p>
+            <h4 class="mt-2 text-[15px] font-bold">춘계학술대회 우수논문상</h4>
+          </article>
+        </div>
+
+        <h3 class="mt-8 text-lg font-bold">연구 역량 및 전문 분야</h3>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">아동·가족학 및 유아교육 연구</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">지속가능발전교육(ESD)</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">지속가능발전목표(SDGs) 연계 교육 프로그램 개발</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">정량적 연구 설계 및 통계 분석</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">설문조사 및 연구모형 개발</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">매개효과·조절효과·조절된 매개효과 분석</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">문화예술 융합 프로그램 개발</li>
+          <li class="rounded-xl bg-ink-50 px-4 py-3 text-[14px]">학술연구와 영상·음악 콘텐츠를 결합한 융합 프로젝트 수행</li>
+        </ul>
+
+        <h3 class="mt-8 text-lg font-bold">교육 및 자격</h3>
+        <ul class="mt-4 space-y-2 text-[14px] leading-6 text-slate-700">
+          <li class="rounded-xl border border-ink-100 px-4 py-3">경희대학교 대학원 미래교수 육성사업 참여(2025)</li>
+          <li class="rounded-xl border border-ink-100 px-4 py-3">경희대학교 학부 언어지도 과목 특강</li>
+          <li class="rounded-xl border border-ink-100 px-4 py-3">유치원 정교사 2급 교원자격증 취득(2023)</li>
+        </ul>
+
+        <h3 class="mt-8 text-lg font-bold">주요 논문</h3>
+        <article class="mt-4 rounded-2xl border border-ink-100 p-5">
+          <p class="text-[12px] font-semibold text-ink-700">박사학위논문(2026)</p>
+          <h4 class="mt-2 text-[15px] font-bold leading-6">MZ세대 아버지의 SDGs 실천을 위한 예술매개 ESD 프로그램 개발 및 효과: 혼합연구</h4>
+          <p class="mt-2 text-[13px] text-slate-500">경희대학교 대학원 아동가족학과</p>
+          <p class="mt-2 text-[14px] leading-6 text-slate-600">연구 과정에서 음원 제작 및 발매, 뮤직비디오 제작 등 예술과 학술연구를 결합</p>
+        </article>
+        <article class="mt-3 rounded-2xl border border-ink-100 p-5">
+          <p class="text-[12px] font-semibold text-ink-700">KCI 등재학술지 논문(2024) · 제1저자</p>
+          <h4 class="mt-2 text-[15px] font-bold leading-6">유아교사가 지각하는 성인애착유형이 유아의 정서지능에 미치는 영향: 교사-유아 상호작용의 매개효과 중심으로</h4>
+          <p class="mt-2 text-[13px] text-slate-500">『유아교육학논집』 제28권 제1호</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="career" class="mx-auto max-w-5xl px-5 py-10">
+      <h2 class="font-modern text-3xl">콘텐츠 기획 및 제작 경력</h2>
+
+      <div class="mt-5 overflow-hidden rounded-2xl border border-ink-100 bg-white">
+        <div class="hidden grid-cols-[80px_1fr_160px] bg-ink-50 px-5 py-3 text-[12px] font-semibold text-slate-500 sm:grid">
+          <span>연도</span>
+          <span>프로젝트</span>
+          <span>참여 분야</span>
+        </div>
+        <ul class="divide-y divide-ink-100">
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2021</span>
+            <span class="text-[14px] font-semibold">웅진씽크빅 홍보영상</span>
+            <span class="text-[13px] text-slate-500">기획·연출</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2022</span>
+            <span class="text-[14px] font-semibold">보건복지부 ‘나눔에너지’ 캠페인</span>
+            <span class="text-[13px] text-slate-500">기획·조연출</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2022</span>
+            <span class="text-[14px] font-semibold">한화 ‘우주를 그리는 내일’ 캠페인</span>
+            <span class="text-[13px] text-slate-500">기획·조연출</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2024</span>
+            <span class="text-[14px] font-semibold">에릭슨에듀케어연구소 협업 ‘ECHOES OF ACTION’</span>
+            <span class="text-[13px] text-slate-500">현대무용 공연 기획·강연</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2025</span>
+            <span class="text-[14px] font-semibold">안동시 글로벌 홍보영상</span>
+            <span class="text-[13px] text-slate-500">기획·조연출</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2026</span>
+            <span class="text-[14px] font-semibold">서초문화재단·경희대학교 · 서리풀갤러리 ESD프로그램</span>
+            <span class="text-[13px] text-slate-500">개발·기획</span>
+          </li>
+          <li class="grid gap-1 px-5 py-4 sm:grid-cols-[80px_1fr_160px] sm:items-center">
+            <span class="text-[13px] font-bold text-ink-900">2026</span>
+            <span class="text-[14px] font-semibold">2026 여수세계섬박람회 홍보영상</span>
+            <span class="text-[13px] text-slate-500">기획·조연출</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="bg-white">
+      <div class="mx-auto max-w-5xl px-5 py-10">
+      <h2 class="font-modern text-3xl">주요 사업 프로젝트</h2>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
+          <img
+            src="https://images.openai.com/static-rsc-4/3AEmVTmCrJ51QLEtCDlLI4uTA_d6zjHQ1y_IFP-JIK0VRQwkWp0bBk7S1_Do1EGbDoJPvA0Kwrwf-l02itHjXw4ucP-k92okuGdffUjmFcywV68fvgkkDUulrd9TILbr3h07bGI_diZFuFz6WP9RXUY6uRf0cXaw1XCB3UCB-OiIWDfciMrfUj4VuYaJWaN1?purpose=inline"
+            alt="산업 연구개발"
+            class="h-48 w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-bold">산업 연구개발</h3>
+            <p class="mt-2 text-[14px] leading-6 text-slate-600">화장품 및 생활용품 연구개발, 남성 위생관리 제품 NIBURAL 개발 추진, 지역 특화 소재 연구.</p>
+          </div>
+        </article>
+
+        <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
+          <img
+            src="https://images.openai.com/static-rsc-4/LbrM1fbFvjnSDgQJojao9fAiZ56TdQjo0Iw0ER5YUo8POlIALMYv08YmjfMcYsq8ORN28ZKGMRMIKpBJ7Ii5-Gmb1keyKKhODvs95kBtQB5iW87qO20dnrc5eqbLglMQlBUzrljPp9DCIuP2Ns3E4Lge3ZNobAU-mk4dTPmcwSE?purpose=inline"
+            alt="지역산업 활성화"
+            class="h-48 w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-bold">지역산업 활성화</h3>
+            <p class="mt-2 text-[14px] leading-6 text-slate-600">여수명가 전자상거래 및 디지털 마케팅, 달링하버 관광·숙박 콘텐츠 개발.</p>
+          </div>
+        </article>
+
+        <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
+          <img
+            src="https://images.openai.com/static-rsc-4/lW8yOYusV4GZ5EBDLloBqvn7g0DjJcAD97X9kz6ImSsQkrn8SgfVNhG3sOcqCRVR6thvfbVJc0OYEIrPWe-RUP8Kmq27lQEkp6V5WotWz9cWAlIc3DOQYmO5AjhoKjGZhDaFRNI1TZPKTB7NCrxZ70N5wQByXNIjF6pUTtFE-jE?purpose=inline"
+            alt="글로벌 콘텐츠"
+            class="h-48 w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-bold">글로벌 콘텐츠</h3>
+            <p class="mt-2 text-[14px] leading-6 text-slate-600">영상·음악·문화예술 콘텐츠 기획, 글로벌 브랜드 전략 및 디지털 마케팅.</p>
+          </div>
+        </article>
+
+        <article class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink-100">
+          <img
+            src="https://images.openai.com/static-rsc-4/huc-rBMTpKHz3Iydd1ABGUxcxXTrR8ZDsWpEQNHhsowd7iefLdOUMVLsn3xoxfoGAzEC6wwRhgxTh2TYoz_M9TQuC4NLjC13gK7CIGSRU9Cwhp7ZILB4ZPBz-6AThrn7BkLOBdZMT-hzJnpQptXny9vjFTbJ-SCV1qJgpGXlnJM?purpose=inline"
+            alt="교육 및 학술연구"
+            class="h-48 w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-bold">교육 및 학술연구</h3>
+            <p class="mt-2 text-[14px] leading-6 text-slate-600">지속가능발전교육, 문화예술 융합 프로그램 개발, 연구 설계 및 효과 검증.</p>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-lab-yellow px-5 py-8 text-center text-lab-deep">
+    <img src="./mizulab-wordmark-black.png" alt="MIZULAB" class="mx-auto h-8 w-auto sm:h-10" />
+    <p class="mt-3 font-modern text-xl">(주)전남산업콘텐츠연구원</p>
+    <p class="mt-2 text-[12px] text-ink-800">미즈랩 공식 홈페이지 · (주)전남산업콘텐츠연구원 공식 홈페이지</p>
+    <p class="mt-2 text-[13px] text-ink-800">유란 | 대표이사 | 아동가족학 박사</p>
+    <p class="mt-1 text-[13px] text-ink-800">여수시 돌산읍 신추길 6, 4층</p>
+    <p class="mt-6 text-[12px] text-ink-800">© <span id="year"></span> (주)전남산업콘텐츠연구원</p>
+  </footer>
+
+  <div
+    id="toast"
+    role="status"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-lab-deep px-4 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-300"
+  >
+    알림
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 이메일 주소를 여기에 넣으면 보내기/복사 버튼에 함께 반영됩니다.
+    const CONTACT_EMAIL = 'shimizu8842@gmail.com';
+
+    const emailSendBtn = document.getElementById('emailSendBtn');
+    const emailReveal = document.getElementById('emailReveal');
+    const emailAddress = document.getElementById('emailAddress');
+    const emailCopyBtn = document.getElementById('emailCopyBtn');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-4');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    if (CONTACT_EMAIL) {
+      emailAddress.textContent = CONTACT_EMAIL;
+      emailAddress.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[미즈랩 문의]');
+    }
+
+    emailSendBtn.addEventListener('click', () => {
+      emailReveal.classList.remove('hidden');
+      emailReveal.classList.add('flex');
+      emailSendBtn.classList.add('hidden');
+    });
+
+    emailCopyBtn.addEventListener('click', async () => {
+      if (!CONTACT_EMAIL) {
+        showToast('이메일 주소를 먼저 넣어 주세요.');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        showToast('이메일 주소가 복사되었습니다.');
+      } catch (error) {
+        const tempInput = document.createElement('input');
+        tempInput.value = CONTACT_EMAIL;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('이메일 주소가 복사되었습니다.');
+      }
+    });
+
+    const heroSlider = document.getElementById('heroSlider');
+    const heroTrack = document.getElementById('heroTrack');
+    const heroPrev = document.getElementById('heroPrev');
+    const heroNext = document.getElementById('heroNext');
+    const heroDots = document.getElementById('heroDots');
+    const heroSlides = Array.from(heroTrack.querySelectorAll('.hero-slide'));
+    const heroVideos = Array.from(heroTrack.querySelectorAll('video'));
+    let heroIndex = 0;
+    let heroTimer = null;
+    let touchStartX = 0;
+    let heroMoving = false;
+    let heroPaused = false;
+
+    function pauseHeroVideos() {
+      heroVideos.forEach((video) => video.pause());
+    }
+
+    function showFirstVideoFrame() {
+      const video = heroVideos[0];
+      if (!video) return;
+      video.pause();
+      if (video.currentTime !== 0) video.currentTime = 0;
+    }
+
+    function stopHeroPlayback() {
+      heroPaused = true;
+      clearTimeout(heroTimer);
+      pauseHeroVideos();
+      if (heroIndex === 0) showFirstVideoFrame();
+    }
+
+    function resumeHeroPlayback() {
+      heroPaused = false;
+      playActiveHeroVideo();
+      scheduleHeroAdvance();
+    }
+
+    function waitForVideo(video) {
+      if (!video) return Promise.resolve();
+      if (video.readyState >= 3) return Promise.resolve();
+      return new Promise((resolve) => {
+        const done = () => {
+          video.removeEventListener('canplay', done);
+          video.removeEventListener('error', done);
+          resolve();
+        };
+        video.addEventListener('canplay', done);
+        video.addEventListener('error', done);
+      });
+    }
+
+    function playActiveHeroVideo() {
+      if (heroPaused) return;
+      const video = heroSlides[heroIndex] && heroSlides[heroIndex].querySelector('video');
+      if (!video) return;
+      video.muted = true;
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+    }
+
+    async function loadVideoFully(video) {
+      if (!video || video.dataset.loaded === '1') return;
+      const source = video.dataset.src || video.getAttribute('src');
+      if (!source) return;
+      const response = await fetch(source);
+      const blob = await response.blob();
+      video.src = URL.createObjectURL(blob);
+      video.preload = 'auto';
+      video.load();
+      await waitForVideo(video);
+      video.dataset.loaded = '1';
+    }
+
+    async function preloadRemainingVideos() {
+      for (const video of heroVideos.slice(1)) {
+        try {
+          await loadVideoFully(video);
+        } catch (error) {
+          video.src = video.dataset.src;
+          video.preload = 'auto';
+        }
+      }
+    }
+
+    function renderHeroDots() {
+      heroDots.innerHTML = '';
+      heroSlides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', (index + 1) + '번째 슬라이드');
+        dot.className = 'h-2 w-2 rounded-full';
+        dot.style.backgroundColor = index === heroIndex ? '#fee202' : 'rgba(255,255,255,0.55)';
+        dot.addEventListener('click', () => goHero(index));
+        heroDots.appendChild(dot);
+      });
+    }
+
+    function scheduleHeroAdvance() {
+      clearTimeout(heroTimer);
+      const slide = heroSlides[heroIndex];
+      const video = slide && slide.querySelector('video');
+      if (video) {
+        const remain = Number.isFinite(video.duration) ? Math.max(0.4, video.duration - video.currentTime) : 8;
+        heroTimer = setTimeout(() => goHero(heroIndex + 1), remain * 1000);
+      } else {
+        heroTimer = setTimeout(() => goHero(heroIndex + 1), 4500);
+      }
+    }
+
+    async function goHero(index) {
+      if (heroMoving) return;
+      heroMoving = true;
+      clearTimeout(heroTimer);
+      const nextIndex = (index + heroSlides.length) % heroSlides.length;
+      const nextVideo = heroSlides[nextIndex].querySelector('video');
+      if (nextVideo && nextVideo.dataset.loaded !== '1' && nextVideo !== heroVideos[0]) {
+        try {
+          await loadVideoFully(nextVideo);
+        } catch (error) {
+          nextVideo.src = nextVideo.dataset.src;
+        }
+      }
+      if (nextVideo) await waitForVideo(nextVideo);
+      heroIndex = nextIndex;
+      heroTrack.style.transform = 'translateX(-' + heroIndex * 100 + '%)';
+      pauseHeroVideos();
+      if (heroPaused) {
+        if (heroIndex === 0) showFirstVideoFrame();
+      } else {
+        playActiveHeroVideo();
+        scheduleHeroAdvance();
+      }
+      renderHeroDots();
+      heroMoving = false;
+    }
+
+    heroVideos.forEach((video) => {
+      video.addEventListener('ended', () => {
+        if (video === heroSlides[heroIndex].querySelector('video')) goHero(heroIndex + 1);
+      });
+    });
+
+    heroPrev.addEventListener('click', () => goHero(heroIndex - 1));
+    heroNext.addEventListener('click', () => goHero(heroIndex + 1));
+    heroSlider.addEventListener('mouseenter', stopHeroPlayback);
+    heroSlider.addEventListener('mouseleave', resumeHeroPlayback);
+    heroSlider.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+      stopHeroPlayback();
+    }, { passive: true });
+    heroSlider.addEventListener('touchend', (event) => {
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        heroPaused = false;
+        goHero(heroIndex + (deltaX < 0 ? 1 : -1));
+      } else {
+        resumeHeroPlayback();
+      }
+    });
+
+    const firstVideo = heroVideos[0];
+    firstVideo.dataset.loaded = '1';
+    firstVideo.currentTime = 0;
+    renderHeroDots();
+    waitForVideo(firstVideo).then(() => {
+      showFirstVideoFrame();
+      if (!heroPaused) {
+        playActiveHeroVideo();
+        scheduleHeroAdvance();
+      }
+      preloadRemainingVideos();
+    });
+  </script>
+</body>
+</html>

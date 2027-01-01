@@ -419,6 +419,14 @@
     const heroDots = document.getElementById('heroDots');
     const heroSlides = Array.from(heroTrack.querySelectorAll('.hero-slide'));
     const heroVideos = Array.from(heroTrack.querySelectorAll('video'));
+    const firstSlideClone = heroSlides[0].cloneNode(true);
+    firstSlideClone.dataset.clone = 'first';
+    const cloneVideo = firstSlideClone.querySelector('video');
+    if (cloneVideo) {
+      cloneVideo.removeAttribute('autoplay');
+      cloneVideo.preload = 'auto';
+    }
+    heroTrack.appendChild(firstSlideClone);
     let heroIndex = 0;
     let heroTimer = null;
     let touchStartX = 0;
@@ -523,11 +531,36 @@
       }
     }
 
+    function slideTrack(position) {
+      return new Promise((resolve) => {
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          heroTrack.removeEventListener('transitionend', done);
+          resolve();
+        };
+        heroTrack.addEventListener('transitionend', done);
+        heroTrack.style.transform = 'translateX(-' + position * 100 + '%)';
+        setTimeout(done, 650);
+      });
+    }
+
+    function jumpTrack(position) {
+      heroTrack.style.transition = 'none';
+      heroTrack.style.transform = 'translateX(-' + position * 100 + '%)';
+      void heroTrack.offsetWidth;
+      heroTrack.style.transition = '';
+    }
+
     async function goHero(index) {
       if (heroMoving) return;
+      const count = heroSlides.length;
+      const wrappingForward = index >= count;
+      const nextIndex = wrappingForward ? 0 : (index + count) % count;
+      if (!wrappingForward && nextIndex === heroIndex) return;
       heroMoving = true;
       clearTimeout(heroTimer);
-      const nextIndex = (index + heroSlides.length) % heroSlides.length;
       const nextVideo = heroSlides[nextIndex].querySelector('video');
       if (nextVideo && nextVideo.dataset.loaded !== '1' && nextVideo !== heroVideos[0]) {
         try {
@@ -538,12 +571,28 @@
         }
       }
       if (nextVideo) await waitForVideo(nextVideo);
-      heroIndex = nextIndex;
-      heroTrack.style.transform = 'translateX(-' + heroIndex * 100 + '%)';
       pauseHeroVideos();
+      if (wrappingForward) {
+        const cloneVideo = firstSlideClone.querySelector('video');
+        if (cloneVideo) {
+          if (!cloneVideo.getAttribute('src')) cloneVideo.src = heroVideos[0].currentSrc || heroVideos[0].src;
+          prepareHeroVideo(cloneVideo);
+          cloneVideo.currentTime = 0;
+          const playPromise = cloneVideo.play();
+          if (playPromise && playPromise.catch) playPromise.catch(() => {});
+        }
+        heroIndex = 0;
+        renderHeroDots();
+        await slideTrack(count);
+        jumpTrack(0);
+        if (cloneVideo) cloneVideo.pause();
+      } else {
+        heroIndex = nextIndex;
+        renderHeroDots();
+        await slideTrack(heroIndex);
+      }
       playActiveHeroVideo(true);
       scheduleHeroAdvance();
-      renderHeroDots();
       heroMoving = false;
     }
 

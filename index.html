@@ -57,19 +57,19 @@
       <div id="heroSlider" class="relative overflow-hidden bg-lab-deep">
         <div id="heroTrack" class="flex transition-transform duration-500 ease-out">
           <div class="hero-slide relative w-full shrink-0" data-type="video">
-            <video src="./slide/1vid.mp4" poster="./slide/1vid-first.jpg" muted playsinline preload="auto"></video>
+            <video src="./slide/1vid.mp4" poster="./slide/1vid-first.jpg" autoplay muted playsinline webkit-playsinline preload="auto"></video>
           </div>
           <div class="hero-slide relative w-full shrink-0" data-type="video">
-            <video data-src="./slide/2vid.mp4" muted playsinline preload="none"></video>
+            <video data-src="./slide/2vid.mp4" muted playsinline webkit-playsinline preload="none"></video>
           </div>
           <div class="hero-slide relative w-full shrink-0" data-type="video">
-            <video data-src="./slide/3vid.mp4" muted playsinline preload="none"></video>
+            <video data-src="./slide/3vid.mp4" muted playsinline webkit-playsinline preload="none"></video>
           </div>
           <div class="hero-slide relative w-full shrink-0" data-type="video">
-            <video data-src="./slide/4vid.mp4" muted playsinline preload="none"></video>
+            <video data-src="./slide/4vid.mp4" muted playsinline webkit-playsinline preload="none"></video>
           </div>
           <div class="hero-slide relative w-full shrink-0" data-type="video">
-            <video data-src="./slide/5vid.mp4" muted playsinline preload="none"></video>
+            <video data-src="./slide/5vid.mp4" muted playsinline webkit-playsinline preload="none"></video>
           </div>
           <div class="hero-slide relative w-full shrink-0" data-type="image">
             <img
@@ -398,6 +398,16 @@
     let heroMoving = false;
     let heroPaused = false;
 
+    function prepareHeroVideo(video) {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    }
+
     function pauseHeroVideos() {
       heroVideos.forEach((video) => video.pause());
     }
@@ -418,7 +428,7 @@
 
     function resumeHeroPlayback() {
       heroPaused = false;
-      playActiveHeroVideo();
+      playActiveHeroVideo(true);
       scheduleHeroAdvance();
     }
 
@@ -436,14 +446,25 @@
       });
     }
 
-    function playActiveHeroVideo() {
+    function playActiveHeroVideo(restart) {
       if (heroPaused) return;
       const video = heroSlides[heroIndex] && heroSlides[heroIndex].querySelector('video');
       if (!video) return;
-      video.muted = true;
-      video.currentTime = 0;
+      prepareHeroVideo(video);
+      if (restart || video.ended) video.currentTime = 0;
       const playPromise = video.play();
-      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          const unlock = () => {
+            document.removeEventListener('touchstart', unlock);
+            document.removeEventListener('click', unlock);
+            playActiveHeroVideo(false);
+            scheduleHeroAdvance();
+          };
+          document.addEventListener('touchstart', unlock, { passive: true });
+          document.addEventListener('click', unlock);
+        });
+      }
     }
 
     async function loadVideoFully(video) {
@@ -454,6 +475,7 @@
       const blob = await response.blob();
       video.src = URL.createObjectURL(blob);
       video.preload = 'auto';
+      prepareHeroVideo(video);
       video.load();
       await waitForVideo(video);
       video.dataset.loaded = '1';
@@ -466,6 +488,7 @@
         } catch (error) {
           video.src = video.dataset.src;
           video.preload = 'auto';
+          prepareHeroVideo(video);
         }
       }
     }
@@ -506,6 +529,7 @@
           await loadVideoFully(nextVideo);
         } catch (error) {
           nextVideo.src = nextVideo.dataset.src;
+          prepareHeroVideo(nextVideo);
         }
       }
       if (nextVideo) await waitForVideo(nextVideo);
@@ -515,7 +539,7 @@
       if (heroPaused) {
         if (heroIndex === 0) showFirstVideoFrame();
       } else {
-        playActiveHeroVideo();
+        playActiveHeroVideo(true);
         scheduleHeroAdvance();
       }
       renderHeroDots();
@@ -528,30 +552,31 @@
       });
     });
 
-    heroSlider.addEventListener('mouseenter', stopHeroPlayback);
-    heroSlider.addEventListener('mouseleave', resumeHeroPlayback);
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      heroSlider.addEventListener('mouseenter', stopHeroPlayback);
+      heroSlider.addEventListener('mouseleave', resumeHeroPlayback);
+    }
     heroSlider.addEventListener('touchstart', (event) => {
       touchStartX = event.changedTouches[0].clientX;
-      stopHeroPlayback();
     }, { passive: true });
     heroSlider.addEventListener('touchend', (event) => {
       const deltaX = event.changedTouches[0].clientX - touchStartX;
       if (Math.abs(deltaX) > 40) {
-        heroPaused = false;
         goHero(heroIndex + (deltaX < 0 ? 1 : -1));
-      } else {
-        resumeHeroPlayback();
+      } else if (!heroPaused) {
+        playActiveHeroVideo(false);
       }
     });
 
     const firstVideo = heroVideos[0];
     firstVideo.dataset.loaded = '1';
-    firstVideo.currentTime = 0;
+    prepareHeroVideo(firstVideo);
     renderHeroDots();
+    playActiveHeroVideo(true);
+    scheduleHeroAdvance();
     waitForVideo(firstVideo).then(() => {
-      showFirstVideoFrame();
       if (!heroPaused) {
-        playActiveHeroVideo();
+        playActiveHeroVideo(false);
         scheduleHeroAdvance();
       }
       preloadRemainingVideos();

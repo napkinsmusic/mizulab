@@ -445,8 +445,14 @@
       video.setAttribute('webkit-playsinline', '');
     }
 
-    function pauseHeroVideos() {
-      heroVideos.forEach((video) => video.pause());
+    function allHeroVideos() {
+      return Array.from(heroTrack.querySelectorAll('video'));
+    }
+
+    function pauseHeroVideos(except) {
+      allHeroVideos().forEach((video) => {
+        if (video !== except) video.pause();
+      });
     }
 
     function waitForVideo(video) {
@@ -463,24 +469,75 @@
       });
     }
 
-    function playActiveHeroVideo(restart) {
-      const video = heroSlides[heroIndex] && heroSlides[heroIndex].querySelector('video');
+    function seekHeroVideo(video, time) {
+      return new Promise((resolve) => {
+        if (!video) {
+          resolve();
+          return;
+        }
+        const target = Math.max(0, Number(time) || 0);
+        if (video.readyState >= 1 && !video.seeking && !video.ended && Math.abs((video.currentTime || 0) - target) < 0.04) {
+          resolve();
+          return;
+        }
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          video.removeEventListener('seeked', done);
+          video.removeEventListener('error', done);
+          resolve();
+        };
+        video.addEventListener('seeked', done);
+        video.addEventListener('error', done);
+        try {
+          video.currentTime = target;
+        } catch (error) {
+          done();
+          return;
+        }
+        setTimeout(done, 500);
+      });
+    }
+
+    async function primeHeroVideo(video) {
       if (!video) return;
       prepareHeroVideo(video);
-      if (restart || video.ended) video.currentTime = 0;
+      if (video.readyState < 2) await waitForVideo(video);
+      video.pause();
+      if (video.ended || video.currentTime > 0.04) await seekHeroVideo(video, 0);
+    }
+
+    function playHeroVideo(video) {
+      if (!video) return;
+      prepareHeroVideo(video);
       const playPromise = video.play();
       if (playPromise && playPromise.catch) {
         playPromise.catch(() => {
           const unlock = () => {
             document.removeEventListener('touchstart', unlock);
             document.removeEventListener('click', unlock);
-            playActiveHeroVideo(false);
+            playActiveHeroVideo();
             scheduleHeroAdvance();
           };
           document.addEventListener('touchstart', unlock, { passive: true });
           document.addEventListener('click', unlock);
         });
       }
+    }
+
+    function playActiveHeroVideo() {
+      const video = heroSlides[heroIndex] && heroSlides[heroIndex].querySelector('video');
+      playHeroVideo(video);
+    }
+
+    function rewindIdleHeroVideos() {
+      allHeroVideos().forEach((video) => {
+        const active = heroSlides[heroIndex] && heroSlides[heroIndex].querySelector('video');
+        if (video === active) return;
+        video.pause();
+        if (video.ended || video.currentTime > 0.04) seekHeroVideo(video, 0);
+      });
     }
 
     async function loadVideoFully(video) {
@@ -565,6 +622,7 @@
       heroMoving = true;
       clearTimeout(heroTimer);
       const nextVideo = heroSlides[nextIndex].querySelector('video');
+      const cloneVideo = firstSlideClone.querySelector('video');
       if (nextVideo && nextVideo.dataset.loaded !== '1' && nextVideo !== heroVideos[0]) {
         try {
           await loadVideoFully(nextVideo);
@@ -574,27 +632,31 @@
         }
       }
       if (nextVideo) await waitForVideo(nextVideo);
+      if (wrappingForward && cloneVideo) {
+        if (!cloneVideo.getAttribute('src')) cloneVideo.src = heroVideos[0].currentSrc || heroVideos[0].src;
+        await waitForVideo(cloneVideo);
+        await primeHeroVideo(cloneVideo);
+        await primeHeroVideo(heroVideos[0]);
+      } else {
+        await primeHeroVideo(nextVideo);
+      }
       pauseHeroVideos();
       if (wrappingForward) {
-        const cloneVideo = firstSlideClone.querySelector('video');
-        if (cloneVideo) {
-          if (!cloneVideo.getAttribute('src')) cloneVideo.src = heroVideos[0].currentSrc || heroVideos[0].src;
-          prepareHeroVideo(cloneVideo);
-          cloneVideo.currentTime = 0;
-          const playPromise = cloneVideo.play();
-          if (playPromise && playPromise.catch) playPromise.catch(() => {});
-        }
+        playHeroVideo(cloneVideo);
         heroIndex = 0;
         renderHeroDots();
         await slideTrack(count);
+        await seekHeroVideo(heroVideos[0], cloneVideo ? cloneVideo.currentTime : 0);
         jumpTrack(0);
         if (cloneVideo) cloneVideo.pause();
+        playHeroVideo(heroVideos[0]);
       } else {
+        playHeroVideo(nextVideo);
         heroIndex = nextIndex;
         renderHeroDots();
         await slideTrack(heroIndex);
       }
-      playActiveHeroVideo(true);
+      rewindIdleHeroVideos();
       scheduleHeroAdvance();
       heroMoving = false;
     }
@@ -615,7 +677,7 @@
       if (Math.abs(deltaX) > 40) {
         goHero(heroIndex + (deltaX < 0 ? 1 : -1));
       } else {
-        playActiveHeroVideo(false);
+        playActiveHeroVideo();
       }
     });
 
@@ -644,10 +706,10 @@
     firstVideo.dataset.loaded = '1';
     prepareHeroVideo(firstVideo);
     renderHeroDots();
-    playActiveHeroVideo(true);
+    playActiveHeroVideo();
     scheduleHeroAdvance();
     waitForVideo(firstVideo).then(() => {
-      playActiveHeroVideo(false);
+      playActiveHeroVideo();
       scheduleHeroAdvance();
       preloadRemainingVideos();
     });
